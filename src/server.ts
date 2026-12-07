@@ -37,8 +37,31 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
+// www.studentcompanionai.rw used to serve the institution dashboard, which now
+// lives at portal.studentcompanionai.rw. Pages this website has go to the bare
+// domain; every other path (old dashboard links: /login, /accept-invite, ...)
+// goes to the same path on the portal, so saved links and old emails keep working.
+const OLD_DASHBOARD_HOST = "www.studentcompanionai.rw";
+const SITE_ORIGIN = "https://studentcompanionai.rw";
+const PORTAL_ORIGIN = "https://portal.studentcompanionai.rw";
+const SITE_PATHS = new Set(["/", "/about", "/services", "/team", "/contact"]);
+
+function redirectOldDashboardHost(request: Request): Response | undefined {
+  const url = new URL(request.url);
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? url.host)
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
+  if (host !== OLD_DASHBOARD_HOST) return undefined;
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  const origin = SITE_PATHS.has(path) ? SITE_ORIGIN : PORTAL_ORIGIN;
+  return Response.redirect(origin + url.pathname + url.search, 308);
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = redirectOldDashboardHost(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

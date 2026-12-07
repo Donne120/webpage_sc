@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
 import logoImg from "@/assets/logo-new.png";
-import { NAV_LINKS, COMPANION_URL, SERVICES } from "@/lib/constants";
+import { NAV_LINKS, COMPANION_URL, PORTAL_URL, SERVICES } from "@/lib/constants";
 
 /** "Products & Services" on desktop: a menu of every service, opened by
  *  hover or click, closed by Escape, a click outside, or choosing one. */
@@ -145,6 +145,12 @@ export function Nav() {
         {/* CTA + hamburger */}
         <div className="flex items-center gap-3">
           <a
+            href={PORTAL_URL}
+            className="hidden text-sm font-medium text-ink-soft transition-colors hover:text-foreground lg:inline"
+          >
+            Institution login
+          </a>
+          <a
             href={COMPANION_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -226,6 +232,12 @@ export function Nav() {
               style={{ backgroundColor: "var(--ink)", color: "var(--paper)" }}
             >
               Launch Companion <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href={PORTAL_URL}
+              className="mt-2 block rounded-full px-5 py-3 text-center text-sm font-medium text-ink-soft hover:text-foreground"
+            >
+              Institution login
             </a>
           </div>
         </div>

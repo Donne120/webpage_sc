@@ -1,5 +1,7 @@
 export const CONTACT_EMAIL = "info@studentcompanionai.rw";
 export const COMPANION_URL = "https://chat.studentcompanionai.rw";
+/** Where institution staff sign in to the admin dashboard. */
+export const PORTAL_URL = "https://portal.studentcompanionai.rw";
 
 export const SOCIAL = [
   {

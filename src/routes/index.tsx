@@ -1,14 +1,9 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, PlayCircle } from "lucide-react";
 import andrewLaptop from "@/assets/andrew-laptop.jpg";
-import shotAssistant from "@/assets/screens/assistant.webp";
-import shotFollowup from "@/assets/screens/assistant-followup.webp";
-import shotTablet from "@/assets/screens/tablet-pathfinder.webp";
-import shotPhone from "@/assets/screens/phone-assistant.webp";
-import { Laptop, Phone, PhoneBack, Tablet } from "@/components/Devices";
-import shotOpportunities from "@/assets/screens/opportunities.webp";
-import { COMPANION_URL, CONTACT_EMAIL, SERVICES } from "@/lib/constants";
+import { ChatPreview, FollowUpPreview, InsightsPreview, OpportunitiesPreview, PathfinderPreview } from "@/components/ProductPreviews";
+import { COMPANION_URL, CONTACT_EMAIL } from "@/lib/constants";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,45 +27,115 @@ function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="section-label mb-3">{children}</p>;
 }
 
-const FEATURES = [
+const PRODUCTS = [
   {
+    tab: "Ask a question",
     eyebrow: "For students and staff",
     title: "Answers from your institution, not the open web",
     body:
-      "Students ask in plain language: how to renew a student permit, where a form lives, what happens to a scholarship if they drop a course. The assistant answers from the institution's own handbooks, policies and student life pages, links the source, and points to the right office when a person is needed.",
+      "Students ask in plain language, by text or voice, and can attach a document or photo. The assistant answers from the institution's own handbooks and policies, shows the source, and offers the right team when a person is needed.",
     points: [
       "Every answer shows where it came from",
-      "Asks a follow-up question when it needs to, with one-tap replies",
-      "Reads documents and photos students attach, by voice or text",
+      "Asks a follow-up question when it needs to",
+      "Hands over to the department the question is about",
     ],
-    device: "laptop" as const,
-    image: shotFollowup,
-    alt: "Student Companion AI asking which campus the student is on before answering, with one-tap replies",
+    preview: FollowUpPreview,
     cta: { label: "Launch Companion", href: COMPANION_URL },
   },
   {
+    tab: "Choose a university",
     eyebrow: "For school leavers",
     title: "Pathfinder: the right university for each student",
     body:
-      "Six short questions about subjects, strengths, interests and budget. Pathfinder suggests fields and real universities across Africa that match the student's skills and learning profile, with accreditation checks, and lets them ask an adviser or the universities they choose for help.",
+      "Six short questions about subjects, strengths, interests and budget. Pathfinder suggests fields and real universities across Africa that fit, with accreditation checks, and lets students ask an adviser for help.",
     points: ["Free, with no account needed", "27 African countries", "Universities and programmes with verified links"],
-    device: "tablet" as const,
-    image: shotTablet,
-    alt: "Pathfinder asking where the student is finishing high school",
+    preview: PathfinderPreview,
     cta: { label: "Start Pathfinder", href: `${COMPANION_URL}/pathfinder` },
   },
   {
+    tab: "Find opportunities",
     eyebrow: "For graduates and job seekers",
-    title: "Opportunities that match the student's level",
+    title: "Opportunities and courses at the student's level",
     body:
-      "A curated list of internships, jobs, scholarships, fellowships and competitions for African students, filtered by country and year of study, alongside free courses on practical skills. Each listing links to the organisation's own page to apply.",
+      "Internships, jobs, scholarships, fellowships and competitions for African students, filtered by country and year of study, alongside free short courses on practical skills. Each listing links to the organisation's own page.",
     points: ["Verified sources across Africa and globally", "Filter by country, year and remote work", "Free short courses"],
-    device: "laptop" as const,
-    image: shotOpportunities,
-    alt: "The Student Companion AI opportunities list with filters for country and year of study",
+    preview: OpportunitiesPreview,
     cta: { label: "Browse opportunities", href: "https://career.studentcompanionai.rw/opportunities.html" },
   },
 ];
+
+function Products() {
+  const [active, setActive] = useState(0);
+  const p = PRODUCTS[active];
+  const Preview = p.preview;
+  return (
+    <section id="products" className="border-t border-border bg-sand">
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+        <div className="max-w-2xl">
+          <Eyebrow>One platform</Eyebrow>
+          <h2 className="text-3xl leading-tight text-foreground md:text-4xl">
+            Support from the first question to the first job.
+          </h2>
+        </div>
+
+        <div role="tablist" aria-label="Products" className="mt-10 flex gap-2 overflow-x-auto pb-1">
+          {PRODUCTS.map((item, i) => (
+            <button
+              key={item.tab}
+              role="tab"
+              id={`product-tab-${i}`}
+              aria-selected={i === active}
+              aria-controls="product-panel"
+              onClick={() => setActive(i)}
+              className="flex-none rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors"
+              style={
+                i === active
+                  ? { backgroundColor: "var(--ink)", borderColor: "var(--ink)", color: "var(--paper)" }
+                  : { backgroundColor: "var(--paper)", borderColor: "var(--border)", color: "var(--ink-soft)" }
+              }
+            >
+              {item.tab}
+            </button>
+          ))}
+        </div>
+
+        <div id="product-panel" role="tabpanel" aria-labelledby={`product-tab-${active}`} className="mt-10 grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Eyebrow>{p.eyebrow}</Eyebrow>
+            <h3 className="text-2xl font-semibold leading-tight text-foreground md:text-3xl">{p.title}</h3>
+            <p className="mt-5 text-base leading-relaxed text-ink-soft">{p.body}</p>
+            <ul className="mt-6 space-y-3">
+              {p.points.map((pt) => (
+                <li key={pt} className="flex items-start gap-3 text-sm text-foreground">
+                  <Check className="mt-0.5 h-4 w-4 flex-shrink-0" style={{ color: "var(--terracotta)" }} />
+                  {pt}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={p.cta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+            >
+              {p.cta.label} <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+          <div className="lg:col-span-7" key={active}>
+            <Preview className="preview-step" />
+          </div>
+        </div>
+
+        <p className="mt-14 text-sm text-ink-soft">
+          Also for students in Kigali: help finding housing and getting around.{" "}
+          <Link to="/services" hash="student-services" className="font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
+            Housing &amp; Travel
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
 
 function Home() {
   return (
@@ -106,22 +171,21 @@ function Home() {
                   Partner with us
                 </a>
               </div>
+              <Link
+                to="/services"
+                hash="demo"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+              >
+                <PlayCircle className="h-4 w-4" style={{ color: "var(--terracotta)" }} /> Watch the platform demo
+              </Link>
               <p className="mt-8 text-sm text-ink-soft">
                 In daily use by more than 500 students at{" "}
                 <span className="font-semibold text-foreground">African Leadership University</span>, Kigali.
               </p>
             </div>
-            <div className="lg:col-span-7">
-              {/* Laptop and phone together; on small screens the laptop alone. */}
-              <div className="relative pb-6 sm:pr-[14%]">
-                <Laptop src={shotAssistant} alt="Student Companion AI on a laptop, answering a student's question with its sources" eager />
-                <Phone
-                  src={shotPhone}
-                  alt="Student Companion AI on a phone, answering the same question"
-                  eager
-                  className="absolute bottom-0 right-0 hidden w-[27%] sm:block"
-                />
-              </div>
+            <div className="relative lg:col-span-7">
+              <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-sand lg:-inset-10" />
+              <ChatPreview className="mx-auto max-w-[600px]" />
             </div>
           </div>
         </div>
@@ -143,69 +207,7 @@ function Home() {
         </div>
       </section>
 
-      {/* Services overview */}
-      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mb-12 max-w-2xl">
-          <Eyebrow>What we offer</Eyebrow>
-          <h2 className="text-3xl leading-tight text-foreground md:text-4xl">
-            Support from the first question to the first job.
-          </h2>
-        </div>
-        <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
-          {SERVICES.map((s) => (
-            <Link
-              key={s.anchor}
-              to="/services"
-              hash={s.anchor}
-              className="group flex flex-col bg-background p-6 transition-colors hover:bg-sand"
-            >
-              <p className="text-base font-semibold text-foreground">{s.label}</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.short}</p>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: "var(--terracotta)" }}>
-                Learn more <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Feature rows */}
-      <section className="border-t border-border">
-        {FEATURES.map((f, i) => (
-          <div key={f.title} className={i % 2 ? "bg-sand" : ""}>
-            <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-12 lg:px-10 lg:py-24">
-              <div className={`lg:col-span-5 ${i % 2 ? "lg:order-2 lg:col-start-8" : ""}`}>
-                <Eyebrow>{f.eyebrow}</Eyebrow>
-                <h2 className="text-3xl leading-tight text-foreground">{f.title}</h2>
-                <p className="mt-5 text-base leading-relaxed text-ink-soft">{f.body}</p>
-                <ul className="mt-6 space-y-3">
-                  {f.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-3 text-sm text-foreground">
-                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0" style={{ color: "var(--terracotta)" }} />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={f.cta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-                >
-                  {f.cta.label} <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-              <div className={`lg:col-span-7 ${i % 2 ? "lg:order-1 lg:col-start-1" : ""}`}>
-                {f.device === "tablet" ? (
-                  <Tablet src={f.image} alt={f.alt} className="mx-auto max-w-[640px]" />
-                ) : (
-                  <Laptop src={f.image} alt={f.alt} />
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
-      </section>
+      <Products />
 
       {/* For institutions */}
       <section className="border-t border-border">
@@ -228,19 +230,38 @@ function Home() {
                 Talk to our team <ArrowRight className="h-4 w-4" />
               </a>
             </div>
-            <ol className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3 lg:col-span-8">
-              {[
-                { n: "1", title: "Share your documents", body: "Your handbook, policies, academic calendar and student life pages. Setup takes about a day on our side." },
-                { n: "2", title: "Students ask, it answers", body: "Plain-language questions, answered with the source cited so students can check before they act." },
-                { n: "3", title: "People handle the rest", body: "Appeals, personal circumstances and anything policy can't cover go to your staff, not to a guess." },
-              ].map(({ n, title, body }) => (
-                <li key={n} className="bg-background p-7">
-                  <span className="text-sm font-semibold" style={{ color: "var(--terracotta)" }}>Step {n}</span>
-                  <p className="mt-3 text-base font-semibold text-foreground">{title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{body}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="lg:col-span-8">
+              <ol className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
+                {[
+                  { n: "1", title: "Share your documents", body: "Your handbook, policies, academic calendar and student life pages. Setup takes about a day on our side." },
+                  { n: "2", title: "Students ask, it answers", body: "Plain-language questions, answered with the source cited so students can check before they act." },
+                  { n: "3", title: "People handle the rest", body: "Appeals, personal circumstances and anything policy can't cover go to the right department, not to a guess." },
+                ].map(({ n, title, body }) => (
+                  <li key={n} className="bg-background p-7">
+                    <span className="text-sm font-semibold" style={{ color: "var(--terracotta)" }}>Step {n}</span>
+                    <p className="mt-3 text-base font-semibold text-foreground">{title}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{body}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What institutions see */}
+      <section className="border-t border-border">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-12 lg:px-10 lg:py-24">
+          <div className="lg:col-span-5">
+            <Eyebrow>Insight for your team</Eyebrow>
+            <h2 className="text-3xl leading-tight text-foreground">See what your students need.</h2>
+            <p className="mt-5 text-base leading-relaxed text-ink-soft">
+              Your dashboard shows the topics students ask about, the questions it couldn't answer, and the requests
+              sent to each department, with a monthly impact report to share with leadership.
+            </p>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <InsightsPreview />
           </div>
         </div>
       </section>
@@ -277,8 +298,7 @@ function Home() {
       {/* Closing call to action */}
       <section className="overflow-hidden" style={{ backgroundColor: "var(--ink)", color: "var(--paper)" }}>
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 py-16 lg:flex-row lg:items-center lg:px-10">
-          <PhoneBack className="hidden w-[150px] flex-none lg:block" />
-          <div className="max-w-2xl lg:mr-auto lg:ml-10">
+          <div className="max-w-2xl lg:mr-auto">
             <h2 className="text-3xl leading-tight" style={{ color: "var(--paper)" }}>
               Bring Student Companion AI to your institution.
             </h2>

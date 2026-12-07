@@ -314,3 +314,15 @@
 .device-laptop .device-laptop-lid { padding: clamp(8px, 1.7cqw, 14px) clamp(8px, 1.7cqw, 14px) clamp(20px, 3.8cqw, 32px); }
 .device-laptop .device-brand { bottom: clamp(5px, 1.1cqw, 9px); font-size: clamp(6.5px, 1.2cqw, 10px); }
 .device-laptop .device-brand img { width: clamp(9px, 1.7cqw, 14px); height: clamp(9px, 1.7cqw, 14px); }
+
+/* Product previews: each step of a preview fades in once, in order. */
+@keyframes preview-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.preview-step {
+  animation: preview-in 0.5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-step { animation: none; }
+}

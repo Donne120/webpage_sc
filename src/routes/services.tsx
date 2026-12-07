@@ -235,7 +235,7 @@ function Services() {
         </div>
 
         {/* Demo video */}
-        <div className="mb-16 rounded-2xl border border-border bg-card overflow-hidden">
+        <div id="demo" className="mb-16 scroll-mt-28 rounded-2xl border border-border bg-card overflow-hidden">
           <div className="px-8 pt-8 pb-6 lg:px-10">
             <p className="section-label mb-3">See it in action</p>
             <h2 className="font-display text-2xl text-foreground">

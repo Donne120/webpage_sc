@@ -1,0 +1,370 @@
+/**
+ * Product previews drawn in code instead of screenshots: each shows one
+ * moment of the product at a readable size, in the site's own type and
+ * colours, so it stays sharp on every screen. The content mirrors what the
+ * product really does; nothing here is a live number.
+ */
+import type { ReactNode } from "react";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  BookOpen,
+  Briefcase,
+  Check,
+  FileText,
+  GraduationCap,
+  MapPin,
+  Send,
+  UserRound,
+} from "lucide-react";
+import logoImg from "@/assets/logo-new.png";
+
+/** A light app window: title bar, then content. */
+export function AppWindow({
+  title,
+  children,
+  className = "",
+}: {
+  title: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`overflow-hidden rounded-2xl border border-border bg-background shadow-[0_24px_60px_-28px_oklch(0.2_0.01_70/0.35)] ${className}`}
+    >
+      <div className="flex items-center gap-3 border-b border-border bg-sand px-4 py-3">
+        <span className="flex gap-1.5" aria-hidden>
+          <span className="h-2.5 w-2.5 rounded-full bg-sand-deep" />
+          <span className="h-2.5 w-2.5 rounded-full bg-sand-deep" />
+          <span className="h-2.5 w-2.5 rounded-full bg-sand-deep" />
+        </span>
+        <img src={logoImg} alt="" aria-hidden className="h-4 w-4 rounded" />
+        <span className="truncate text-xs font-medium text-ink-soft">{title}</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Chip({ children, icon }: { children: ReactNode; icon?: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-ink-soft">
+      {icon}
+      {children}
+    </span>
+  );
+}
+
+/** The assistant answering one question with its sources and a person to ask. */
+export function ChatPreview({ className = "" }: { className?: string }) {
+  return (
+    <AppWindow title="chat.studentcompanionai.rw" className={className}>
+      <div className="space-y-4 p-5 sm:p-6">
+        <div className="preview-step flex justify-end" style={{ animationDelay: "0.1s" }}>
+          <p
+            className="max-w-[80%] rounded-2xl rounded-br-md px-4 py-2.5 text-sm"
+            style={{ backgroundColor: "var(--ink)", color: "var(--paper)" }}
+          >
+            How do I renew my student permit?
+          </p>
+        </div>
+
+        <div className="preview-step flex gap-3" style={{ animationDelay: "0.6s" }}>
+          <img src={logoImg} alt="" aria-hidden className="mt-0.5 h-7 w-7 flex-none rounded-lg" />
+          <div className="min-w-0 flex-1 text-sm leading-relaxed text-foreground">
+            <p>
+              Start <strong>three months before it expires</strong>, so you're never without a valid
+              permit:
+            </p>
+            <ol className="mt-2 space-y-1.5">
+              {[
+                "Download the recommendation letter from the Student Portal.",
+                "Apply for renewal on Irembo and pay the fee.",
+                "Upload the new permit to the Student Portal.",
+              ].map((s, i) => (
+                <li key={s} className="flex gap-2.5">
+                  <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-sand text-[11px] font-semibold text-ink-soft">
+                    {i + 1}
+                  </span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Chip icon={<FileText className="h-3 w-3" />}>Immigration support guide</Chip>
+              <Chip icon={<FileText className="h-3 w-3" />}>Student handbook</Chip>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="preview-step ml-10 flex flex-wrap items-center gap-2 border-t border-dashed border-border pt-4"
+          style={{ animationDelay: "1.1s" }}
+        >
+          <span
+            className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold"
+            style={{ backgroundColor: "var(--butter)", color: "var(--ink)" }}
+          >
+            <UserRound className="h-3.5 w-3.5" /> Talk to the Immigration Office team
+          </span>
+          <span className="text-xs text-ink-soft">when a person is needed</span>
+        </div>
+      </div>
+      <div className="mx-5 mb-5 flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 sm:mx-6 sm:mb-6">
+        <span className="flex-1 text-sm text-ink-soft/70">Ask a question…</span>
+        <Send className="h-4 w-4 text-ink-soft" />
+      </div>
+    </AppWindow>
+  );
+}
+
+/** The assistant asking a follow-up before it answers, with one-tap replies. */
+export function FollowUpPreview({ className = "" }: { className?: string }) {
+  return (
+    <AppWindow title="chat.studentcompanionai.rw" className={className}>
+      <div className="space-y-4 p-5 sm:p-6">
+        <div className="flex justify-end">
+          <p
+            className="max-w-[80%] rounded-2xl rounded-br-md px-4 py-2.5 text-sm"
+            style={{ backgroundColor: "var(--ink)", color: "var(--paper)" }}
+          >
+            When is the last day to drop a course?
+          </p>
+        </div>
+        <div className="flex gap-3">
+          <img src={logoImg} alt="" aria-hidden className="mt-0.5 h-7 w-7 flex-none rounded-lg" />
+          <div className="text-sm leading-relaxed text-foreground">
+            <p>The deadline is different on each campus. Which campus are you on?</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {["Rwanda", "Mauritius", "I'm not sure"].map((c, i) => (
+                <span
+                  key={c}
+                  className="rounded-full border px-3 py-1.5 text-xs font-medium"
+                  style={
+                    i === 0
+                      ? {
+                          borderColor: "var(--ink)",
+                          backgroundColor: "var(--ink)",
+                          color: "var(--paper)",
+                        }
+                      : { borderColor: "var(--border)", color: "var(--ink-soft)" }
+                  }
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="flex gap-3 border-t border-dashed border-border pt-4">
+          <img src={logoImg} alt="" aria-hidden className="mt-0.5 h-7 w-7 flex-none rounded-lg" />
+          <div className="text-sm leading-relaxed text-foreground">
+            <p>
+              On the Rwanda campus you drop a course on the Student Portal during the{" "}
+              <strong>add and drop period</strong> at the start of term. This term's dates are in
+              the academic calendar.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Chip icon={<FileText className="h-3 w-3" />}>Academic calendar</Chip>
+              <Chip icon={<FileText className="h-3 w-3" />}>Registration policy</Chip>
+            </div>
+          </div>
+        </div>
+      </div>
+    </AppWindow>
+  );
+}
+
+/** Pathfinder: one question, then the universities it suggests. */
+export function PathfinderPreview({ className = "" }: { className?: string }) {
+  return (
+    <AppWindow title="Pathfinder · free, no account needed" className={className}>
+      <div className="grid gap-px bg-border sm:grid-cols-2">
+        <div className="bg-background p-5 sm:p-6">
+          <p
+            className="text-[11px] font-semibold uppercase tracking-widest"
+            style={{ color: "var(--terracotta)" }}
+          >
+            Question 3 of 6
+          </p>
+          <div className="mt-2 h-1 rounded-full bg-sand">
+            <div className="h-1 w-1/2 rounded-full" style={{ backgroundColor: "var(--gold)" }} />
+          </div>
+          <p className="mt-4 text-base font-semibold text-foreground">
+            Which subjects do you enjoy most?
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[
+              ["Mathematics", true],
+              ["Computer science", true],
+              ["Biology", false],
+              ["Economics", false],
+              ["Literature", false],
+            ].map(([label, on]) => (
+              <span
+                key={label as string}
+                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium"
+                style={
+                  on
+                    ? {
+                        borderColor: "var(--ink)",
+                        backgroundColor: "var(--ink)",
+                        color: "var(--paper)",
+                      }
+                    : { borderColor: "var(--border)", color: "var(--ink-soft)" }
+                }
+              >
+                {on ? <Check className="h-3 w-3" /> : null}
+                {label as string}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="bg-sand p-5 sm:p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-ink-soft">
+            Suggested for you
+          </p>
+          <ul className="mt-3 space-y-2.5">
+            {[
+              { field: "Software Engineering", where: "Kigali, Rwanda" },
+              { field: "Data Science", where: "Nairobi, Kenya" },
+              { field: "Computer Engineering", where: "Accra, Ghana" },
+            ].map((u) => (
+              <li key={u.field} className="rounded-xl border border-border bg-background p-3">
+                <p className="text-sm font-semibold text-foreground">{u.field}</p>
+                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="h-3 w-3" />
+                    {u.where}
+                  </span>
+                  <span
+                    className="inline-flex items-center gap-1"
+                    style={{ color: "var(--terracotta)" }}
+                  >
+                    <BadgeCheck className="h-3 w-3" />
+                    Accreditation checked
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </AppWindow>
+  );
+}
+
+/** Opportunities: a short filtered list. */
+export function OpportunitiesPreview({ className = "" }: { className?: string }) {
+  const rows = [
+    {
+      kind: "Scholarship",
+      icon: GraduationCap,
+      title: "Mastercard Foundation Scholars Program",
+      org: "Partner universities in Africa",
+      tag: "Year 1 to final year",
+    },
+    {
+      kind: "Internship",
+      icon: Briefcase,
+      title: "Software engineering internship",
+      org: "Remote · Africa",
+      tag: "Final year",
+    },
+    {
+      kind: "Course",
+      icon: BookOpen,
+      title: "CV and cover letter basics",
+      org: "Free · 45 minutes",
+      tag: "Any year",
+    },
+  ];
+  return (
+    <AppWindow title="Opportunities" className={className}>
+      <div className="flex flex-wrap gap-2 border-b border-border px-5 py-3 sm:px-6">
+        {["All", "Internships", "Jobs", "Scholarships", "Courses"].map((t, i) => (
+          <span
+            key={t}
+            className="rounded-full px-3 py-1 text-xs font-medium"
+            style={
+              i === 0
+                ? { backgroundColor: "var(--ink)", color: "var(--paper)" }
+                : { color: "var(--ink-soft)" }
+            }
+          >
+            {t}
+          </span>
+        ))}
+        <span className="ml-auto hidden rounded-full border border-border px-3 py-1 text-xs text-ink-soft sm:inline">
+          Rwanda · Year 3
+        </span>
+      </div>
+      <ul className="divide-y divide-border">
+        {rows.map(({ kind, icon: Icon, title, org, tag }) => (
+          <li key={title} className="flex items-center gap-4 px-5 py-4 sm:px-6">
+            <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-sand">
+              <Icon className="h-4 w-4 text-ink-soft" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p
+                className="text-[11px] font-semibold uppercase tracking-wider"
+                style={{ color: "var(--terracotta)" }}
+              >
+                {kind}
+              </p>
+              <p className="truncate text-sm font-semibold text-foreground">{title}</p>
+              <p className="truncate text-xs text-ink-soft">
+                {org} · {tag}
+              </p>
+            </div>
+            <span className="hidden items-center gap-1 text-xs font-semibold text-foreground sm:inline-flex">
+              Apply <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </AppWindow>
+  );
+}
+
+/** What an institution sees: topics students ask about, and what went to which team. */
+export function InsightsPreview({ className = "" }: { className?: string }) {
+  const topics = [
+    { label: "Fees and payments", w: 78 },
+    { label: "Immigration and permits", w: 62 },
+    { label: "Courses and registration", w: 54 },
+    { label: "Internships and careers", w: 41 },
+  ];
+  return (
+    <AppWindow title="Institution dashboard · example" className={className}>
+      <div className="p-5 sm:p-6">
+        <p className="text-sm font-semibold text-foreground">
+          What students asked about this month
+        </p>
+        <ul className="mt-4 space-y-3">
+          {topics.map((t) => (
+            <li key={t.label}>
+              <div className="flex justify-between text-xs text-ink-soft">
+                <span>{t.label}</span>
+              </div>
+              <div className="mt-1.5 h-2 rounded-full bg-sand">
+                <div
+                  className="h-2 rounded-full"
+                  style={{ width: `${t.w}%`, backgroundColor: "var(--gold)" }}
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 rounded-xl border border-border bg-sand p-4">
+          <p className="text-xs font-semibold text-foreground">Questions it couldn't answer</p>
+          <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+            Listed for your team, so you can add the missing information. Requests for a person go
+            to the department the question is about.
+          </p>
+        </div>
+      </div>
+    </AppWindow>
+  );
+}

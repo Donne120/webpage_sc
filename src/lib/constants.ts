@@ -56,6 +56,13 @@ export const SERVICES = [
     cta: "Browse opportunities",
   },
   {
+    anchor: "resume-builder",
+    label: "Resume Builder",
+    short: "A clean, professional CV: upload yours or fill in the form, polish it with AI, download a PDF.",
+    href: "https://career.studentcompanionai.rw/resume.html",
+    cta: "Build your CV",
+  },
+  {
     anchor: "courses",
     label: "Free Courses",
     short: "Short courses on practical skills for study and work.",

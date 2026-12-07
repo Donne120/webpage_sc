@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, PlayCircle } from "lucide-react";
 import andrewLaptop from "@/assets/andrew-laptop.jpg";
-import { ChatPreview, FollowUpPreview, InsightsPreview, OpportunitiesPreview, PathfinderPreview } from "@/components/ProductPreviews";
+import { ChatPreview, FollowUpPreview, InsightsPreview, OpportunitiesPreview, PathfinderPreview, ResumePreview } from "@/components/ProductPreviews";
 import { COMPANION_URL, CONTACT_EMAIL } from "@/lib/constants";
 
 export const Route = createFileRoute("/")({
@@ -61,6 +61,20 @@ const PRODUCTS = [
     points: ["Verified sources across Africa and globally", "Filter by country, year and remote work", "Free short courses"],
     preview: OpportunitiesPreview,
     cta: { label: "Browse opportunities", href: "https://career.studentcompanionai.rw/opportunities.html" },
+  },
+  {
+    tab: "Build a CV",
+    eyebrow: "For students applying",
+    title: "Resume Builder: a professional CV in minutes",
+    body:
+      "Students upload the CV they have, or fill in a short form, and get a clean, professional CV. Improve makes each point clearer without adding facts, and the finished CV downloads as a PDF ready to send.",
+    points: [
+      "Upload a PDF or Word CV and the form fills itself in",
+      "Preview exactly how it will look",
+      "Free to build and preview; RWF 1,000 for a 30-day pass to download",
+    ],
+    preview: ResumePreview,
+    cta: { label: "Build your CV", href: "https://career.studentcompanionai.rw/resume.html" },
   },
 ];
 

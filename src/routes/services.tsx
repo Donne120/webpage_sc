@@ -8,7 +8,7 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "Products & Services — Student Companion AI" },
-      { name: "description", content: "The AI Support Platform, Pathfinder, Career Services, free courses, and housing and travel support: how Student Companion AI helps students from their first question to their first job." },
+      { name: "description", content: "The AI Support Platform, Pathfinder, Career Services, the Resume Builder, free courses, and housing and travel support: how Student Companion AI helps students from their first question to their first job." },
     ],
   }),
   component: Services,
@@ -34,6 +34,20 @@ const MORE = [
       "Students can ask a real adviser, and the universities they choose, for help",
     ],
     links: [{ label: "Start Pathfinder", href: `${COMPANION_URL}/pathfinder` }],
+  },
+  {
+    anchor: "resume-builder",
+    title: "Resume Builder",
+    accent: true,
+    icon: svg(<><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M8 13h8" /><path d="M8 17h5" /></>),
+    body:
+      "Turns a student's CV into a clean, professional one. Upload the CV you have or fill in the form, check every detail, preview it and download it as a PDF.",
+    points: [
+      "Upload a PDF or Word CV and the form fills itself in",
+      "Improve makes a point clearer without adding facts",
+      "Free to build and preview; a 30-day CV pass (RWF 1,000) to download the PDF",
+    ],
+    links: [{ label: "Build your CV", href: "https://career.studentcompanionai.rw/resume.html" }],
   },
   {
     anchor: "courses",
@@ -113,7 +127,8 @@ function Services() {
             <p className="text-sm leading-relaxed text-ink-soft mb-8">
               We curate opportunities from trusted sources across Africa and globally —
               helping African undergraduate students and recent graduates find
-              opportunities that actually match their level.
+              opportunities that actually match their level. Students can turn their CV into a
+              professional one with the Resume Builder.
             </p>
             <ul className="mt-auto space-y-3">
               {[
@@ -193,7 +208,7 @@ function Services() {
         </div>
 
         {/* More ways we help */}
-        <div className="grid gap-6 md:grid-cols-3 mb-16">
+        <div className="grid gap-6 md:grid-cols-2 mb-16">
           {MORE.map((item) => (
             <div
               key={item.anchor}

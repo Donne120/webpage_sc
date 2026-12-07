@@ -328,6 +328,69 @@ export function OpportunitiesPreview({ className = "" }: { className?: string })
   );
 }
 
+/** Resume Builder: the form beside the finished CV. */
+export function ResumePreview({ className = "" }: { className?: string }) {
+  return (
+    <AppWindow title="Resume Builder" className={className}>
+      <div className="grid gap-px bg-border sm:grid-cols-2">
+        <div className="bg-background p-5 sm:p-6">
+          <p
+            className="text-[11px] font-semibold uppercase tracking-widest"
+            style={{ color: "var(--terracotta)" }}
+          >
+            Check your details
+          </p>
+          <p className="mt-3 text-xs font-medium text-ink-soft">Experience</p>
+          <div className="mt-1.5 rounded-xl border border-border p-3 text-xs leading-relaxed text-foreground">
+            Led a team of 5 students to run a campus career fair for 300 attendees.
+          </div>
+          <span
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold"
+            style={{ backgroundColor: "var(--butter)", color: "var(--ink)" }}
+          >
+            ✨ Improve
+          </span>
+          <p className="mt-3 text-[11px] leading-relaxed text-ink-soft">
+            Makes a point clearer. It never adds facts.
+          </p>
+        </div>
+        <div className="bg-sand p-5 sm:p-6">
+          <div className="rounded-lg bg-background p-4 shadow-sm">
+            <p className="text-sm font-semibold text-foreground">Amina Uwase</p>
+            <p className="text-[10px] text-ink-soft">Kigali, Rwanda · Business student</p>
+            <div className="mt-3 h-px bg-border" />
+            <p
+              className="mt-3 text-[10px] font-semibold uppercase tracking-wider"
+              style={{ color: "var(--terracotta)" }}
+            >
+              Experience
+            </p>
+            <p className="mt-1 text-[11px] font-semibold text-foreground">
+              Career fair lead, student council
+            </p>
+            <p className="mt-1 text-[10px] leading-relaxed text-ink-soft">
+              Led a five-person team to plan and run a campus career fair for 300 students.
+            </p>
+            <p
+              className="mt-3 text-[10px] font-semibold uppercase tracking-wider"
+              style={{ color: "var(--terracotta)" }}
+            >
+              Education
+            </p>
+            <div className="mt-1.5 space-y-1">
+              <div className="h-1.5 w-4/5 rounded-full bg-sand-deep" />
+              <div className="h-1.5 w-3/5 rounded-full bg-sand-deep" />
+            </div>
+          </div>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
+            <FileText className="h-3.5 w-3.5" /> Download PDF
+          </span>
+        </div>
+      </div>
+    </AppWindow>
+  );
+}
+
 /** What an institution sees: topics students ask about, and what went to which team. */
 export function InsightsPreview({ className = "" }: { className?: string }) {
   const topics = [

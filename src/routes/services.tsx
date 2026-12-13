@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { COMPANION_URL, SERVICES } from "@/lib/constants";
-import demoVideo from "@/assets/Student Companion AI Platform Demo.mp4";
+import demoVideo from "@/assets/platform-demo.mp4";
+import demoPoster from "@/assets/platform-demo-poster.jpg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -261,13 +262,15 @@ function Services() {
               Platform demo
             </h2>
             <p className="mt-2 text-sm text-ink-soft max-w-xl">
-              Watch how Student Companion AI answers real student questions — citing the source every time.
+              Watch a student sign in with their university email, ask about a permit renewal and open scholarships, save an opportunity and connect WhatsApp, all in under two minutes.
             </p>
           </div>
           <div className="px-8 pb-8 lg:px-10">
             <video
               controls
               preload="metadata"
+              poster={demoPoster}
+              playsInline
               className="w-full rounded-xl border border-border bg-black"
               style={{ maxHeight: "560px" }}
             >

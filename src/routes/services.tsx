@@ -262,7 +262,7 @@ function Services() {
               Platform demo
             </h2>
             <p className="mt-2 text-sm text-ink-soft max-w-xl">
-              Watch a student sign in with their university email, ask about a permit renewal and open scholarships, save an opportunity and connect WhatsApp, all in under two minutes.
+              Watch a student sign in with their university email, ask about a permit renewal and open scholarships, save an opportunity and connect WhatsApp, all in about two minutes, with narration.
             </p>
           </div>
           <div className="px-8 pb-8 lg:px-10">

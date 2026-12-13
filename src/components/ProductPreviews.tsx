@@ -18,6 +18,7 @@ import {
   UserRound,
 } from "lucide-react";
 import logoImg from "@/assets/logo-new.png";
+import splashMark from "@/assets/splash-mark.png";
 
 /** A light app window: title bar, then content. */
 export function AppWindow({
@@ -442,9 +443,73 @@ export function InsightsPreview({ className = "" }: { className?: string }) {
  */
 const APP_WIDTH = 1040;
 
+/* The monitor plays the chat app as a student meets it: the loading intro
+   (Imigongo diamonds, the book flipping, the logo and "Welcome to Student
+   Companion AI", the same as chat.studentcompanionai.rw), then the app,
+   where a question is typed, sent and answered step by step. Times are in
+   ms from the start of each loop. */
+const QUESTION = "How do I renew my student permit?";
+const T = {
+  splashHide: 6800, // the app's own intro length
+  splashGone: 7400,
+  typeStart: 7900,
+  perChar: 45,
+  sent: 7900 + QUESTION.length * 45 + 400,
+};
+const ANSWER_START = T.sent + 1400; // thinking dots until then
+const STEPS = [0, 450, 850, 1250, 1750, 2250].map((d) => ANSWER_START + d);
+const LOOP = STEPS[5] + 6000;
+const WELCOME = "Welcome to Student Companion AI";
+
+function SplashIntro({ hiding }: { hiding: boolean }) {
+  let n = 0;
+  return (
+    <div className={`pcs${hiding ? " pcs-hide" : ""}`}>
+      <div className="pcs-stage">
+        {[5, 4, 3, 2, 1].map((d) => <div key={d} className={`pcs-dia d${d}`} />)}
+        <div className="pcs-book">
+          <div className="pcs-page l"><span className="pcs-txt">Every answer</span></div>
+          <div className="pcs-page r"><span className="pcs-txt">Always <em>with you.</em></span></div>
+          <div className="pcs-spine" />
+          {[
+            ["a", <>from your <em>university</em></>, "Courses & deadlines"],
+            ["b", "Policies & handbooks", "Campus life"],
+            ["c", "Opportunities", "Careers & scholarships"],
+            ["d", "Your next step", <>In <em>seconds.</em></>],
+          ].map(([k, f, b]) => (
+            <div key={k as string} className={`pcs-leaf ${k}`}>
+              <div className="f"><span className="pcs-txt">{f}</span></div>
+              <div className="b"><span className="pcs-txt">{b}</span></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="pcs-end">
+        <img src={splashMark} alt="" />
+        <p className="pcs-welcome">
+          {WELCOME.split(" ").map((w, wi, all) => (
+            <span key={wi}>
+              <span className="w">
+                {[...w].map((ch) => {
+                  const i = n++;
+                  return <i key={i} className={wi === all.length - 1 ? "g" : ""} style={{ "--n": i } as CSSProperties}>{ch}</i>;
+                })}
+              </span>
+              {wi < all.length - 1 && <i style={{ "--n": n++ } as CSSProperties}> </i>}
+            </span>
+          ))}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function DesktopAppPreview({ className = "" }: { className?: string }) {
   const screenRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
+  // Where the story is: ms into the current loop, and which loop (to restart the intro).
+  const [t, setT] = useState(LOOP - 1);
+  const [loop, setLoop] = useState(0);
 
   useEffect(() => {
     const el = screenRef.current;
@@ -456,6 +521,39 @@ export function DesktopAppPreview({ className = "" }: { className?: string }) {
     return () => ro.disconnect();
   }, []);
 
+  useEffect(() => {
+    const el = screenRef.current;
+    // Visitors who ask for less motion see the finished answer, still.
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let start = 0;
+    let shown = 0;
+    const run = () => {
+      start = performance.now();
+      shown = 0;
+      setLoop((l) => l + 1);
+      setT(0);
+      timer = setInterval(() => {
+        const e = performance.now() - start;
+        const k = Math.floor(e / LOOP);
+        if (k !== shown) { shown = k; setLoop((l) => l + 1); }
+        setT(e % LOOP);
+      }, 50);
+    };
+    // Play only while the monitor is on screen, and from the start each time it comes into view.
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !timer) run();
+      if (!entry.isIntersecting && timer) { clearInterval(timer); timer = undefined; }
+    }, { threshold: 0.25 });
+    io.observe(el);
+    return () => { io.disconnect(); if (timer) clearInterval(timer); };
+  }, []);
+
+  const typed = t < T.typeStart ? "" : QUESTION.slice(0, Math.floor((t - T.typeStart) / T.perChar));
+  const sent = t >= T.sent;
+  const step = STEPS.filter((s) => t >= s).length; // 0 = thinking, 1..6 = parts of the answer shown
+  const show = (i: number) => (step >= i ? "pc-in" : "pc-wait");
+
   return (
     <div className={`pc-stage ${className}`} aria-hidden>
       <i style={{ "--s": "140%", "--b": "16px", "--c": "var(--gold)" } as CSSProperties} />
@@ -465,9 +563,10 @@ export function DesktopAppPreview({ className = "" }: { className?: string }) {
         <div className="pc-bezel">
           <div className="pc-screen" ref={screenRef}>
             <div className="pc-app" style={{ transform: `scale(${scale})`, visibility: scale ? "visible" : "hidden" }}>
+              {t < T.splashGone && <SplashIntro key={loop} hiding={t >= T.splashHide} />}
               <div className="top">
                 <div className="tl"><img src={logoImg} alt="" />Student Companion</div>
-                <div className="tt">Permit renewal</div>
+                <div className="tt">{sent ? "Permit renewal" : "New conversation"}</div>
                 <div className="tr">Opportunities</div>
               </div>
               <div className="imigongo-band" style={{ flex: "none" }} />
@@ -475,8 +574,8 @@ export function DesktopAppPreview({ className = "" }: { className?: string }) {
                 <div className="sb">
                   <span className="newc">+ New chat</span>
                   <span className="lab">Recent</span>
-                  <span className="it on">Permit renewal</span>
-                  <span className="it">Internship CV feedback</span>
+                  {sent && <span className="it on pc-in">Permit renewal</span>}
+                  <span className={`it${sent ? "" : " on"}`}>Internship CV feedback</span>
                   <span className="it">Fees deadline</span>
                   <span className="lab">Services</span>
                   <span className="sv" style={{ background: "#E1E6EE", color: "#23395B" }}><b>Careers</b> · opportunities</span>
@@ -489,22 +588,32 @@ export function DesktopAppPreview({ className = "" }: { className?: string }) {
                 </div>
                 <div className="mn">
                   <div className="conv">
-                    <div className="q">How do I renew my student permit?</div>
-                    <div className="a">
-                      <img src={logoImg} alt="" />
-                      <div>
-                        <p>Start <b>three months before it expires</b>, so you're never without a valid permit:</p>
-                        <ol>
-                          <li><b>1</b><span>Download the recommendation letter from the Student Portal.</span></li>
-                          <li><b>2</b><span>Apply for renewal on Irembo and pay the fee.</span></li>
-                          <li><b>3</b><span>Upload the new permit to the Student Portal.</span></li>
-                        </ol>
-                        <div className="src"><span>Immigration support guide</span><span>Student handbook</span></div>
-                        <div className="human"><b>Talk to the Immigration Office team</b>when a person is needed</div>
+                    {!sent && <div className="pc-hello"><b>Good afternoon.</b><span>Ask about courses, deadlines, campus services or opportunities.</span></div>}
+                    {sent && <div className="q pc-in">{QUESTION}</div>}
+                    {sent && (
+                      <div className="a pc-in">
+                        <img src={logoImg} alt="" />
+                        {step === 0 ? (
+                          <div className="pc-dots"><i /><i /><i /></div>
+                        ) : (
+                          <div>
+                            <p className={show(1)}>Start <b>three months before it expires</b>, so you're never without a valid permit:</p>
+                            <ol>
+                              <li className={show(2)}><b>1</b><span>Download the recommendation letter from the Student Portal.</span></li>
+                              <li className={show(3)}><b>2</b><span>Apply for renewal on Irembo and pay the fee.</span></li>
+                              <li className={show(4)}><b>3</b><span>Upload the new permit to the Student Portal.</span></li>
+                            </ol>
+                            <div className={`src ${show(5)}`}><span>Immigration support guide</span><span>Student handbook</span></div>
+                            <div className={`human ${show(6)}`}><b>Talk to the Immigration Office team</b>when a person is needed</div>
+                          </div>
+                        )}
                       </div>
-                    </div>
+                    )}
                   </div>
-                  <div className="comp"><span>Ask a question...</span><span className="send"><Send className="h-[18px] w-[18px]" /></span></div>
+                  <div className="comp">
+                    <span className={typed && !sent ? "pc-typed" : ""}>{typed && !sent ? <>{typed}<i className="pc-caret" /></> : "Ask a question..."}</span>
+                    <span className={`send${typed.length === QUESTION.length && !sent ? " pc-ready" : ""}`}><Send className="h-[18px] w-[18px]" /></span>
+                  </div>
                   <p className="disc">Answers can be wrong. Check important details with the relevant office.</p>
                 </div>
                 <div className="op">

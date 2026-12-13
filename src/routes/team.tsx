@@ -70,10 +70,10 @@ const TEAM = [
 function Team() {
   return (
     <main className="pt-24">
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-
-        {/* Header */}
-        <div className="mb-16 max-w-2xl">
+      {/* Header */}
+      <section className="imigongo-watermark border-b-[1.5px] border-foreground">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+          <div className="max-w-2xl">
           <p className="section-label mb-3">Meet the Team</p>
           <h1 className="text-[clamp(2.25rem,4.4vw,3.4rem)] leading-[1.1] text-foreground">
             Meet the team.
@@ -83,6 +83,10 @@ function Team() {
             between students and their learning institutions.
           </p>
         </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
 
         {/* Team grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

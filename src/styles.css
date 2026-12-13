@@ -445,4 +445,18 @@ img[src*="logo"] { clip-path: inset(0 round 22%); }
 :root {
   --imigongo-watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23D6C8AA' stroke-width='3'%3E%3Cpath d='M36 4 68 36 36 68 4 36Z'/%3E%3Cpath d='M36 18 54 36 36 54 18 36Z'/%3E%3C/g%3E%3Cpath d='M36 30 42 36 36 42 30 36Z' fill='%23D6C8AA'/%3E%3C/svg%3E");
 }
-.imigongo-watermark { background: #EFE6D2 var(--imigongo-watermark) 0 0 / 72px 72px repeat; }
+/* A sisal veil over the pattern keeps text easy to read: stronger behind the
+   words (the left side on wide screens, everywhere on phones), lighter where
+   there is no text. Same veil on the career site and the chat app. */
+.imigongo-watermark {
+  background:
+    linear-gradient(90deg, rgb(239 230 210 / .72) 0%, rgb(239 230 210 / .72) 48%, rgb(239 230 210 / .2) 64%, rgb(239 230 210 / .2) 100%),
+    #EFE6D2 var(--imigongo-watermark) 0 0 / 72px 72px repeat;
+}
+@media (max-width: 767px) {
+  .imigongo-watermark {
+    background:
+      linear-gradient(rgb(239 230 210 / .7), rgb(239 230 210 / .7)),
+      #EFE6D2 var(--imigongo-watermark) 0 0 / 72px 72px repeat;
+  }
+}

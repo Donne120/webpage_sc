@@ -144,6 +144,10 @@
 @utility bento-card-hover {
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
 }
+/* The logo's original corners, measured from the original 0.625rem radius
+   (the Imigongo look sets --radius to 0 for everything else). */
+img[src*="logo"].rounded-xl { border-radius: calc(0.625rem + 4px); }
+img[src*="logo"].rounded-lg { border-radius: 0.625rem; }
 .bento-card-hover:hover {
   box-shadow: inset 6px 0 0 var(--terracotta) !important;
 }
@@ -333,15 +337,14 @@
 
 /* ── Imigongo look: square corners, flat surfaces, the zigzag band ──
    Corners and drop shadows go everywhere except the device mock-ups
-   (src/components/Devices.tsx), which keep their real-world shapes. The
-   logo keeps its rounded tile. */
-:where(*:not([class*="device-"]):not([class*="device-"] *)),
-:where(*:not([class*="device-"]):not([class*="device-"] *))::before,
-:where(*:not([class*="device-"]):not([class*="device-"] *))::after {
+   (src/components/Devices.tsx), which keep their real-world shapes, and the
+   Student Companion logo, which keeps its original rounded corners. */
+:where(*:not([class*="device-"]):not([class*="device-"] *):not(img[src*="logo"])),
+:where(*:not([class*="device-"]):not([class*="device-"] *):not(img[src*="logo"]))::before,
+:where(*:not([class*="device-"]):not([class*="device-"] *):not(img[src*="logo"]))::after {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-img[src*="logo"] { clip-path: inset(0 round 22%); }
 .bento-card-hover:hover { box-shadow: inset 6px 0 0 var(--terracotta) !important; transform: none; }
 ::selection { background: var(--terracotta); color: var(--paper); }
 

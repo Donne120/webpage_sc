@@ -84,6 +84,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Student Companion AI" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://studentcompanionai.rw/og-image.jpg?v=2" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Student Companion AI: the student support platform for African universities. studentcompanionai.rw",
+      },
+      { name: "twitter:image", content: "https://studentcompanionai.rw/og-image.jpg?v=2" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

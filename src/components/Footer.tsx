@@ -35,6 +35,7 @@ const ICONS: Record<string, ReactNode> = {
 export function Footer() {
   return (
     <footer style={{ backgroundColor: "var(--ink)", color: "var(--paper)" }}>
+      <div className="imigongo-band-dark" />
       {/* Partner logos */}
       <div className="border-b" style={{ borderColor: "oklch(1 0 0 / 0.1)" }}>
         <div className="mx-auto max-w-7xl px-6 py-10 lg:px-10">

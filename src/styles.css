@@ -5,11 +5,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Student Companion AI design system.
- * One typeface (Inter), white and warm-grey neutrals, near-black text,
- * and the gold of the logo as the only accent. The --terracotta and
- * --clay names are kept so existing classes keep working; they now hold
- * the brand gold.
+ * Student Companion AI design system: the Imigongo look shared with the
+ * chat app and the career site. Sisal and paper grounds, soot ink,
+ * laterite for actions and ochre for accents; Bricolage Grotesque for
+ * headings and Noto Sans for text; square corners, 1.5px soot lines and
+ * the zigzag Imigongo band. The --terracotta and --clay names are kept
+ * so existing classes keep working; they now hold laterite.
  */
 
 @theme inline {
@@ -50,29 +51,30 @@
   --color-terracotta: var(--terracotta);
   --color-sage: var(--sage);
   --color-butter: var(--butter);
-  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0rem;
 
-  /* Neutrals and the brand gold (from the logo) */
-  --paper: oklch(1 0 0);                     /* #ffffff */
-  --sand: oklch(0.97 0.004 85);              /* #f6f5f2 */
-  --sand-deep: oklch(0.9 0.01 85);           /* #e4e1da */
-  --clay: oklch(0.56 0.11 82);               /* gold, for text and lines */
-  --clay-soft: oklch(0.72 0.12 85);
-  --terracotta: oklch(0.56 0.11 82);         /* #9a7a16 */
-  --gold: oklch(0.74 0.14 85);               /* #d1a52a, logo gold */
-  --sage: oklch(0.68 0.06 145);
-  --butter: oklch(0.95 0.05 90);
-  --ink: oklch(0.2 0.01 70);                 /* #1c1a17 */
-  --ink-soft: oklch(0.45 0.01 70);           /* #5f5a54 */
+  /* Imigongo palette */
+  --paper: #F7F1E3;        /* paper: cards, header, light text on dark */
+  --sand: #EFE6D2;         /* sisal: alternate section ground */
+  --sand-deep: #D9CDB2;
+  --clay: #A6402A;         /* laterite, for text and lines */
+  --clay-soft: #C58A2B;
+  --terracotta: #A6402A;   /* laterite: actions and links */
+  --laterite-deep: #7E2F1E;
+  --gold: #C58A2B;         /* ochre accent */
+  --sage: #3E6B35;
+  --butter: #F3E4C6;
+  --ink: #1E1B18;          /* soot */
+  --ink-soft: #4A433B;
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: oklch(0.99 0.006 80);
+  --card: #F7F1E3;
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
@@ -86,8 +88,8 @@
   --accent-foreground: var(--paper);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: var(--paper);
-  --border: oklch(0.91 0.006 85);
-  --input: oklch(0.91 0.006 85);
+  --border: #C9BC9F;
+  --input: #C9BC9F;
   --ring: var(--clay);
 }
 
@@ -106,8 +108,8 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.022em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
 
   ::selection {
@@ -119,10 +121,12 @@
 @utility section-label {
   font-family: var(--font-sans);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: var(--ink);
+  border-left: 4px solid var(--gold);
+  padding-left: 0.625rem;
 }
 
 @utility serif-italic {
@@ -141,8 +145,7 @@
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
 }
 .bento-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 30px 60px -30px oklch(0.4 0.04 55 / 0.25);
+  box-shadow: inset 6px 0 0 var(--terracotta) !important;
 }
 
 @utility fade-up {
@@ -216,7 +219,7 @@
 .device-brand {
   position: absolute; left: 0; right: 0; bottom: 9px;
   display: flex; align-items: center; justify-content: center; gap: 6px;
-  font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #d1a52a;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C58A2B;
 }
 .device-brand img { width: 14px; height: 14px; border-radius: 4px; }
 .device-brand-sm { bottom: 3px; font-size: 8px; gap: 5px; }
@@ -246,7 +249,7 @@
 }
 .device-laptop-base::after {
   content: ""; position: absolute; bottom: 0; left: 6%; right: 6%; height: 2px;
-  border-radius: 2px; background: #d1a52a; opacity: 0.55;
+  border-radius: 2px; background: #C58A2B; opacity: 0.55;
 }
 
 /* Tablet */
@@ -306,7 +309,7 @@
 .device-phone-cams i:nth-child(3) { top: 32%; right: 10%; }
 .device-phone-back-logo { width: 32%; height: auto; border-radius: 6.4cqw; }
 .device-phone-back-name {
-  color: #d1a52a; font-size: 7.2cqw; font-weight: 600; letter-spacing: 0.16em;
+  color: #C58A2B; font-size: 7.2cqw; font-weight: 600; letter-spacing: 0.16em;
   text-transform: uppercase; text-align: center; line-height: 1.6;
 }
 /* The laptop's bezel and name shrink with small laptops (phones). */
@@ -326,3 +329,112 @@
 @media (prefers-reduced-motion: reduce) {
   .preview-step { animation: none; }
 }
+
+
+/* ── Imigongo look: square corners, flat surfaces, the zigzag band ──
+   Corners and drop shadows go everywhere except the device mock-ups
+   (src/components/Devices.tsx), which keep their real-world shapes. The
+   logo keeps its rounded tile. */
+:where(*:not([class*="device-"]):not([class*="device-"] *)),
+:where(*:not([class*="device-"]):not([class*="device-"] *))::before,
+:where(*:not([class*="device-"]):not([class*="device-"] *))::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+img[src*="logo"] { clip-path: inset(0 round 22%); }
+.bento-card-hover:hover { box-shadow: inset 6px 0 0 var(--terracotta) !important; transform: none; }
+::selection { background: var(--terracotta); color: var(--paper); }
+
+.imigongo-band {
+  height: 10px;
+  border-top: 1.5px solid var(--ink);
+  background:
+    linear-gradient(135deg, var(--ink) 25%, transparent 25%) 0 0 / 10px 10px,
+    linear-gradient(225deg, var(--ink) 25%, transparent 25%) 0 0 / 10px 10px,
+    var(--paper);
+}
+.imigongo-band-dark {
+  height: 12px;
+  background:
+    linear-gradient(135deg, var(--gold) 25%, transparent 25%) 0 0 / 12px 12px,
+    linear-gradient(225deg, var(--gold) 25%, transparent 25%) 0 0 / 12px 12px,
+    var(--ink);
+}
+
+/* Buttons */
+.btn-laterite { background: var(--terracotta); color: var(--paper); border: 1.5px solid var(--terracotta); }
+.btn-laterite:hover { background: var(--laterite-deep); border-color: var(--laterite-deep); }
+.btn-outline { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+/* ── Hero showcase: the app on a desktop monitor, on a dark stage
+   framed by Imigongo diamonds (DesktopAppPreview). ── */
+.pc-stage {
+  position: relative; overflow: hidden; background: var(--ink);
+  padding: clamp(28px, 4vw, 52px) clamp(16px, 3vw, 36px);
+  display: flex; align-items: center; justify-content: center;
+}
+.pc-stage > i {
+  position: absolute; left: 50%; top: 50%; width: var(--s); aspect-ratio: 1;
+  border: var(--b) solid var(--c); transform: translate(-50%, -50%) rotate(45deg);
+}
+.pc { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.pc-bezel { position: relative; width: 100%; background: #2A2622; border: 1.5px solid #4A433B; padding: 12px 12px 22px; }
+.pc-bezel::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 6px; height: 6px; margin-left: -3px; background: var(--gold); }
+.pc-screen { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sand); container-type: inline-size; }
+.pc-neck { width: 16%; height: 34px; background: linear-gradient(90deg, #3A342D, #5A524A 50%, #3A342D); }
+.pc-base { width: 42%; height: 10px; background: #5A524A; border-top: 1.5px solid #6E6457; }
+@media (max-width: 560px) { .pc-bezel { padding: 7px 7px 14px; } .pc-neck { height: 22px; } }
+
+/* The app inside is laid out at 1040px and scaled to the screen width. */
+.pc-app {
+  position: absolute; left: 0; top: 0; width: 1040px; height: 650px; transform-origin: 0 0;
+  display: flex; flex-direction: column; background: var(--sand); color: var(--ink);
+  font-family: var(--font-sans); font-size: 15px; line-height: 1.45;
+}
+.pc-app .top { display: grid; grid-template-columns: 220px minmax(0, 1fr) 250px; height: 58px; flex: none; background: var(--paper); align-items: center; }
+.pc-app .tl { display: flex; align-items: center; gap: 10px; padding: 0 16px; font: 800 16px var(--font-display); }
+.pc-app .tl img { width: 30px; height: 30px; }
+.pc-app .tt { display: flex; align-items: center; height: 100%; padding: 0 28px; border-left: 1.5px solid var(--ink); font: 700 17px var(--font-display); }
+.pc-app .tr { display: flex; align-items: center; height: 100%; padding: 0 20px; border-left: 1.5px solid var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.pc-app .body { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr) 250px; }
+.pc-app .sb { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border-right: 1.5px solid var(--ink); font-size: 14px; }
+.pc-app .newc { background: var(--ink); color: var(--paper); padding: 10px 12px; font-weight: 600; margin-bottom: 10px; }
+.pc-app .lab { margin: 12px 4px 4px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.pc-app .it { padding: 7px 12px; border-left: 3px solid transparent; }
+.pc-app .it.on { background: var(--paper); border-left-color: var(--terracotta); font-weight: 600; }
+.pc-app .sv { padding: 8px 12px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-app .grow { flex: 1; }
+.pc-app .me { display: flex; align-items: center; gap: 10px; padding: 10px 4px 0; border-top: 1.5px solid var(--ink); font-weight: 600; }
+.pc-app .me i { font-style: normal; width: 30px; height: 30px; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-size: 11px; }
+.pc-app .me small { display: block; font-weight: 400; font-size: 12px; color: #6E6457; }
+.pc-app .mn { display: flex; flex-direction: column; min-width: 0; padding: 26px 30px 12px; }
+.pc-app .conv { flex: 1; }
+.pc-app .q { margin-left: auto; width: fit-content; background: var(--ink); color: var(--paper); padding: 11px 16px; }
+.pc-app .a { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; margin-top: 22px; }
+.pc-app .a img { width: 32px; height: 32px; }
+.pc-app .a p { margin: 4px 0 12px; }
+.pc-app ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pc-app ol li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; }
+.pc-app ol li b { width: 24px; height: 24px; display: grid; place-items: center; border: 1.5px solid var(--ink); font: 800 12px var(--font-display); }
+.pc-app .src { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.pc-app .src span { font-size: 12.5px; border: 1px solid #B9AE97; background: var(--sand); padding: 4px 9px; }
+.pc-app .human { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px dashed #B9AE97; font-size: 13px; color: #6E6457; }
+.pc-app .human b { background: var(--butter); color: #7A4F0E; border-left: 3px solid var(--gold); padding: 6px 10px; }
+.pc-app .comp { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--ink); background: var(--paper); padding: 6px 6px 6px 16px; color: #6E6457; }
+.pc-app .comp > span:first-child { flex: 1; }
+.pc-app .send { flex: none; width: 42px; height: 42px; display: grid; place-items: center; background: var(--ink); color: var(--gold); }
+.pc-app .disc { margin: 8px 0 0; text-align: center; font-size: 12px; color: #6E6457; }
+.pc-app .op { overflow: hidden; padding: 14px 18px; border-left: 1.5px solid var(--ink); font-size: 13px; }
+.pc-app .tabs { display: flex; gap: 16px; padding-bottom: 10px; }
+.pc-app .tabs b { border-bottom: 2px solid var(--ink); }
+.pc-app .tabs span { color: #6E6457; }
+.pc-app .chips { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
+.pc-app .chips > * { padding: 3px 8px; border: 1px solid #B9AE97; }
+.pc-app .chips b { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pc-app .oi { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid #D9CDB2; }
+.pc-app .dt { font: 800 24px/1 var(--font-display); }
+.pc-app .dt small { display: block; margin-top: 3px; font: 700 10px var(--font-sans); color: #6E6457; }
+.pc-app .oi b { display: block; font: 700 15px/1.2 var(--font-display); }
+.pc-app .oi p { margin: 3px 0 8px; color: #6E6457; }
+.pc-app .vd { display: inline-block; border: 1.5px solid var(--ink); padding: 4px 9px; font-weight: 600; }

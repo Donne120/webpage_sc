@@ -4,7 +4,7 @@
  * colours, so it stays sharp on every screen. The content mirrors what the
  * product really does; nothing here is a live number.
  */
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -429,5 +429,105 @@ export function InsightsPreview({ className = "" }: { className?: string }) {
         </div>
       </div>
     </AppWindow>
+  );
+}
+
+/**
+ * The hero showcase: the whole app as a student sees it on a computer
+ * (sidebar with services, a conversation, the opportunities panel), on a
+ * desktop monitor standing on a dark stage framed by Imigongo diamonds.
+ * The app is laid out at 1040px and scaled to fit the screen, so it reads
+ * as a real desktop view at any size. The student and chat titles are
+ * sample content.
+ */
+const APP_WIDTH = 1040;
+
+export function DesktopAppPreview({ className = "" }: { className?: string }) {
+  const screenRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+
+  useEffect(() => {
+    const el = screenRef.current;
+    if (!el) return;
+    const fit = () => setScale(el.clientWidth / APP_WIDTH);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div className={`pc-stage ${className}`} aria-hidden>
+      <i style={{ "--s": "140%", "--b": "16px", "--c": "var(--gold)" } as CSSProperties} />
+      <i style={{ "--s": "112%", "--b": "9px", "--c": "var(--paper)" } as CSSProperties} />
+      <i style={{ "--s": "86%", "--b": "18px", "--c": "var(--terracotta)" } as CSSProperties} />
+      <div className="pc">
+        <div className="pc-bezel">
+          <div className="pc-screen" ref={screenRef}>
+            <div className="pc-app" style={{ transform: `scale(${scale})`, visibility: scale ? "visible" : "hidden" }}>
+              <div className="top">
+                <div className="tl"><img src={logoImg} alt="" />Student Companion</div>
+                <div className="tt">Permit renewal</div>
+                <div className="tr">Opportunities</div>
+              </div>
+              <div className="imigongo-band" style={{ flex: "none" }} />
+              <div className="body">
+                <div className="sb">
+                  <span className="newc">+ New chat</span>
+                  <span className="lab">Recent</span>
+                  <span className="it on">Permit renewal</span>
+                  <span className="it">Internship CV feedback</span>
+                  <span className="it">Fees deadline</span>
+                  <span className="lab">Services</span>
+                  <span className="sv" style={{ background: "#E1E6EE", color: "#23395B" }}><b>Careers</b> · opportunities</span>
+                  <span className="sv" style={{ background: "#F2DED6", color: "#7E2F1E" }}><b>Resume builder</b> · write your CV</span>
+                  <span className="sv" style={{ background: "#F3E4C6", color: "#7A4F0E" }}><b>KigaliHouz</b> · housing</span>
+                  <span className="sv" style={{ background: "#E0E8D6", color: "#2F5428" }}><b>Itike</b> · travel</span>
+                  <span className="grow" />
+                  <span className="it">Settings</span>
+                  <span className="me"><i>AK</i><span>Amina K.<small>Student</small></span></span>
+                </div>
+                <div className="mn">
+                  <div className="conv">
+                    <div className="q">How do I renew my student permit?</div>
+                    <div className="a">
+                      <img src={logoImg} alt="" />
+                      <div>
+                        <p>Start <b>three months before it expires</b>, so you're never without a valid permit:</p>
+                        <ol>
+                          <li><b>1</b><span>Download the recommendation letter from the Student Portal.</span></li>
+                          <li><b>2</b><span>Apply for renewal on Irembo and pay the fee.</span></li>
+                          <li><b>3</b><span>Upload the new permit to the Student Portal.</span></li>
+                        </ol>
+                        <div className="src"><span>Immigration support guide</span><span>Student handbook</span></div>
+                        <div className="human"><b>Talk to the Immigration Office team</b>when a person is needed</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="comp"><span>Ask a question...</span><span className="send"><Send className="h-[18px] w-[18px]" /></span></div>
+                  <p className="disc">Answers can be wrong. Check important details with the relevant office.</p>
+                </div>
+                <div className="op">
+                  <div className="tabs"><b>Latest</b><span>Saved</span></div>
+                  <div className="chips"><b>All</b><span>Scholarship</span><span>Internship</span><span>Job</span></div>
+                  {[
+                    ["17", "JAN", "CEGA Fellowship Program 2027-2028", "UC Berkeley · Fellowship"],
+                    ["8", "JAN", "IsDB Scholarship Programs", "Islamic Development Bank · Scholarship"],
+                    ["2", "FEB", "Young Africa Works Internship", "Kigali · Internship"],
+                  ].map(([d, m, t, w]) => (
+                    <div className="oi" key={t}>
+                      <div className="dt">{d}<small>{m}</small></div>
+                      <div><b>{t}</b><p>{w}</p><span className="vd">View details ↗</span></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="pc-neck" />
+        <div className="pc-base" />
+      </div>
+    </div>
   );
 }

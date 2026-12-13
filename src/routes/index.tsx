@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, PlayCircle } from "lucide-react";
 import andrewLaptop from "@/assets/andrew-laptop.jpg";
-import { ChatPreview, FollowUpPreview, InsightsPreview, OpportunitiesPreview, PathfinderPreview, ResumePreview } from "@/components/ProductPreviews";
+import { DesktopAppPreview, FollowUpPreview, InsightsPreview, OpportunitiesPreview, PathfinderPreview, ResumePreview } from "@/components/ProductPreviews";
 import { COMPANION_URL, CONTACT_EMAIL } from "@/lib/constants";
 
 export const Route = createFileRoute("/")({
@@ -101,7 +101,7 @@ function Products() {
               aria-selected={i === active}
               aria-controls="product-panel"
               onClick={() => setActive(i)}
-              className="flex-none rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors"
+              className="flex-none border px-5 py-2.5 text-sm font-semibold transition-colors"
               style={
                 i === active
                   ? { backgroundColor: "var(--ink)", borderColor: "var(--ink)", color: "var(--paper)" }
@@ -155,10 +155,10 @@ function Home() {
   return (
     <main>
       {/* Hero */}
-      <section className="border-b border-border pt-28 pb-16 lg:pt-36 lg:pb-24">
+      <section className="border-b-[1.5px] border-foreground bg-sand pt-28 pb-16 lg:pt-36 lg:pb-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-4">
               <Eyebrow>Student support platform · Kigali, Rwanda</Eyebrow>
               <h1 className="text-[clamp(2.1rem,3.9vw,3.1rem)] leading-[1.1] text-foreground">
                 The student support platform for African universities.
@@ -173,14 +173,13 @@ function Home() {
                   href={COMPANION_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
-                  style={{ backgroundColor: "var(--ink)", color: "var(--paper)" }}
+                  className="btn-laterite inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold"
                 >
                   Launch Companion <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <a
                   href={PARTNER_MAIL}
-                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground"
+                  className="btn-outline inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold transition-colors"
                 >
                   Partner with us
                 </a>
@@ -197,9 +196,8 @@ function Home() {
                 <span className="font-semibold text-foreground">African Leadership University</span>, Kigali.
               </p>
             </div>
-            <div className="relative lg:col-span-7">
-              <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-sand lg:-inset-10" />
-              <ChatPreview className="mx-auto max-w-[600px]" />
+            <div className="lg:col-span-8">
+              <DesktopAppPreview />
             </div>
           </div>
         </div>
@@ -238,7 +236,7 @@ function Home() {
               </p>
               <a
                 href={PARTNER_MAIL}
-                className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                className="mt-8 inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold"
                 style={{ backgroundColor: "var(--ink)", color: "var(--paper)" }}
               >
                 Talk to our team <ArrowRight className="h-4 w-4" />
@@ -323,8 +321,8 @@ function Home() {
           <div className="flex flex-wrap gap-3">
             <a
               href={PARTNER_MAIL}
-              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
-              style={{ backgroundColor: "var(--gold)", color: "var(--ink)" }}
+              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold"
+              style={{ backgroundColor: "var(--terracotta)", color: "var(--paper)" }}
             >
               Contact us <ArrowRight className="h-4 w-4" />
             </a>
@@ -332,7 +330,7 @@ function Home() {
               href={COMPANION_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold"
+              className="inline-flex items-center gap-2 border px-6 py-3 text-sm font-semibold"
               style={{ borderColor: "oklch(1 0 0 / 0.3)", color: "var(--paper)" }}
             >
               Try it now <ArrowUpRight className="h-4 w-4" />

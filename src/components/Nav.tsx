@@ -42,10 +42,10 @@ function ServicesMenu({ active, label }: { active: boolean; label: string }) {
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-all ${
+        className={`inline-flex items-center gap-1 border-b-[3px] px-3 py-2 text-sm font-medium transition-colors ${
           active || open
-            ? "bg-foreground/8 text-foreground"
-            : "text-ink-soft hover:text-foreground hover:bg-foreground/5"
+            ? "border-terracotta text-foreground"
+            : "border-transparent text-ink-soft hover:text-foreground"
         }`}
       >
         {label}
@@ -107,11 +107,7 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "border-b border-border/60 bg-background/90 backdrop-blur-md shadow-sm"
-          : "bg-transparent"
-      }`}
+      className={`fixed top-0 z-50 w-full bg-background transition-[padding] duration-300 ${scrolled ? "" : "lg:pt-1"}`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
         {/* Logo */}
@@ -131,10 +127,10 @@ export function Nav() {
             <Link
               key={to}
               to={to}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
+              className={`border-b-[3px] px-3 py-2 text-sm font-medium transition-colors ${
                 isActive(to)
-                  ? "bg-foreground/8 text-foreground"
-                  : "text-ink-soft hover:text-foreground hover:bg-foreground/5"
+                  ? "border-terracotta text-foreground"
+                  : "border-transparent text-ink-soft hover:text-foreground"
               }`}
             >
               {label}
@@ -154,8 +150,7 @@ export function Nav() {
             href={COMPANION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all hover:gap-3 sm:inline-flex"
-            style={{ backgroundColor: "var(--ink)", color: "var(--paper)" }}
+            className="btn-laterite hidden items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-all hover:gap-3 sm:inline-flex"
           >
             Launch Companion <ArrowUpRight className="h-4 w-4" />
           </a>
@@ -168,6 +163,7 @@ export function Nav() {
           </button>
         </div>
       </div>
+      <div className="imigongo-band" />
 
       {/* Mobile dropdown */}
       {menuOpen && (
@@ -228,8 +224,7 @@ export function Nav() {
               href={COMPANION_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
-              style={{ backgroundColor: "var(--ink)", color: "var(--paper)" }}
+              className="btn-laterite flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold"
             >
               Launch Companion <ArrowUpRight className="h-4 w-4" />
             </a>

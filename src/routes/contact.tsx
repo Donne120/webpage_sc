@@ -43,10 +43,10 @@ const ICONS: Record<string, ReactNode> = {
 function Contact() {
   return (
     <main className="pt-24">
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-
-        {/* Header */}
-        <div className="mb-16 max-w-2xl">
+      {/* Header */}
+      <section className="imigongo-watermark border-b-[1.5px] border-foreground">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+          <div className="max-w-2xl">
           <p className="section-label mb-3">Contact</p>
           <h1 className="text-[clamp(2.25rem,4.4vw,3.4rem)] leading-[1.1] text-foreground">
             Get in touch with our team.
@@ -55,6 +55,10 @@ function Contact() {
             A small team in Kigali reads every message. Expect a reply within a day or two.
           </p>
         </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
 
         <div className="grid gap-8 lg:grid-cols-2">
 

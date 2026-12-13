@@ -16,7 +16,7 @@ function About() {
   return (
     <main className="pt-24">
       {/* Header */}
-      <section className="border-b border-border">
+      <section className="imigongo-watermark border-b-[1.5px] border-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:px-10 lg:py-24">
           <div>
             <p className="section-label mb-3">About us</p>

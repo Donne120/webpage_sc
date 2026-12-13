@@ -155,7 +155,7 @@ function Home() {
   return (
     <main>
       {/* Hero */}
-      <section className="border-b-[1.5px] border-foreground bg-sand pt-28 pb-16 lg:pt-36 lg:pb-24">
+      <section className="imigongo-watermark border-b-[1.5px] border-foreground pt-28 pb-16 lg:pt-36 lg:pb-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">

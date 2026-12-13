@@ -83,10 +83,10 @@ const MORE = [
 function Services() {
   return (
     <main className="pt-24">
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-
-        {/* Header */}
-        <div className="mb-16 max-w-2xl">
+      {/* Header */}
+      <section className="imigongo-watermark border-b-[1.5px] border-foreground">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+          <div className="max-w-2xl">
           <p className="section-label mb-3">Products &amp; Services</p>
           <h1 className="text-[clamp(2.25rem,4.4vw,3.4rem)] leading-[1.1] text-foreground">
             Support from the first question to the first job.
@@ -108,6 +108,10 @@ function Services() {
             ))}
           </nav>
         </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
 
         {/* Cards */}
         <div className="grid gap-6 md:grid-cols-2 mb-16">

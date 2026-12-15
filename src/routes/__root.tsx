@@ -104,6 +104,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Noto+Sans:wght@400;500;600;700&display=swap",
       },
     ],
+    // Festive touch: the script removes itself on 1 February 2027.
+    scripts: [{ src: "/festive.js", defer: true }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
